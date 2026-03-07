@@ -1,19 +1,41 @@
-//const knex = require("knex");
-const express = require("express");
-//const knexConfig = require("../knexfile.js");
-const cors = require("cors");
-const bodyParser = require("body-parser");
+const http = require('http');
 
-const server = express();
-server.use(cors());
-const PORT =  process.env.PORT || 8080;
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server listening on 0.0.0.0:${PORT}`);
+// Use the PORT environment variable or default to 8080 (App Runner default)
+const PORT = process.env.PORT || 8080;
+
+const server = http.createServer((req, res) => {
+  // Health check endpoint for App Runner
+  if (req.url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ status: 'UP' }));
+  }
+
+  // Main route
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello from AWS App Runner!');
 });
-//const db = knex(knexConfig);
-server.get("/", async (req, res) => {
-  res.send("Welcome to route '/'");
+
+server.listen(PORT, () => {
+  console.log(`http Server running on port ${PORT}`);
 });
+
+
+// //const knex = require("knex");
+// const express = require("express");
+// //const knexConfig = require("../knexfile.js");
+// const cors = require("cors");
+// const bodyParser = require("body-parser");
+
+// const server = express();
+// server.use(cors());
+// const PORT =  process.env.PORT || 8080;
+// server.listen(PORT, '0.0.0.0', () => {
+//   console.log(`Server listening on 0.0.0.0:${PORT}`);
+// });
+// //const db = knex(knexConfig);
+// server.get("/", async (req, res) => {
+//   res.send("Welcome to route '/'");
+// });
 
 //GET all customers
 // server.get("/customers", async (req, res) => {
