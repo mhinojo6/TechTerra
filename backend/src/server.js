@@ -571,8 +571,8 @@ server.delete("/admins/:id", async (req, res) => {
   await db("se_admins").where({ id: req.params.id }).del();
 });
 
-server.listen(PORT, () => {
-  console.log(`Server listening on ${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server listening on 0.0.0.0:${PORT}`);
 });
 //specific product
 /*server.get("/product/id/:id", async (req, res) => {
