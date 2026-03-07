@@ -6,7 +6,7 @@ const bodyParser = require("body-parser");
 
 const server = express();
 server.use(cors());
-const PORT = 8080;
+const PORT =  process.env.PORT || 8080;
 const db = knex(knexConfig);
 server.get("/", async (req, res) => {
   res.send("Welcome to route '/'");
