@@ -13,14 +13,7 @@
     "pg": "^8.7.3"
   },
   "scripts": {
-    "start": "nodemon ./src/server.js localhost",
-    "make-migration": "npx knex migrate:make",
-    "migration": "npx knex migrate:latest",
-    "rollback": "npx knex migrate:rollback",
-    "make-seed": "npx knex seed:make",
-    "seed": "npx knex seed:run",
-    "seed-file": "npx knex seed:run --specific=",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node ./src/server.js"
   },
   "author": "",
   "license": "ISC",
